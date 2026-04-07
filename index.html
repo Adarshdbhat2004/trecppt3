@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TREC | Full Ecosystem Experience</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Montserrat:wght@300;600;800&display=swap');
+
+        :root {
+            --accent: #f2994a;
+            --glass: rgba(255, 255, 255, 0.08);
+            --border: rgba(255, 255, 255, 0.2);
+            --bg-dark: #050505;
+            --interval: 6500ms;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background: var(--bg-dark); color: white; overflow: hidden; height: 100vh; width: 100vw; }
+
+        /* --- Progress Bar --- */
+        .timer-bar {
+            position: fixed; top: 0; left: 0; height: 4px; background: var(--accent);
+            width: 0%; z-index: 1000;
+        }
+
+        /* --- Background Animation --- */
+        #bg-canvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1a2a6c 0%, #b21f1f 60%, #050505 100%);
+            background-size: 200% 200%;
+            animation: pulseBg 15s ease infinite alternate;
+        }
+        @keyframes pulseBg { 0% { background-position: 0% 0%; } 100% { background-position: 100% 100%; } }
+
+        /* --- Layout --- */
+        .main-container { position: relative; height: 100vh; width: 100vw; }
+
+        section {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column; padding: 5vh 8vw;
+            opacity: 0; visibility: hidden; transition: opacity 0.8s ease;
+        }
+
+        section.active { opacity: 1; visibility: visible; }
+
+        .header { border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 20px; flex-shrink: 0; }
+        h2 { font-family: 'Syncopate'; color: var(--accent); letter-spacing: 6px; text-transform: uppercase; font-size: clamp(1rem, 3vw, 1.8rem); }
+
+        .grid { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; flex: 1; }
+
+        /* --- Points UI --- */
+        .point {
+            background: var(--glass); border: 1px solid var(--border);
+            padding: 15px 20px; border-radius: 12px; font-weight: 600;
+            backdrop-filter: blur(10px); display: flex; align-items: center; gap: 12px;
+            opacity: 0; transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: clamp(0.7rem, 2vw, 0.9rem);
+        }
+        section.active .point { opacity: 1; transform: translateY(0); }
+        
+        /* Stagger for data slides */
+        section.active .point:nth-child(1) { transition-delay: 0.1s; }
+        section.active .point:nth-child(2) { transition-delay: 0.2s; }
+        section.active .point:nth-child(3) { transition-delay: 0.3s; }
+        section.active .point:nth-child(4) { transition-delay: 0.4s; }
+        section.active .point:nth-child(5) { transition-delay: 0.5s; }
+        section.active .point:nth-child(6) { transition-delay: 0.6s; }
+        section.active .point:nth-child(7) { transition-delay: 0.7s; }
+        section.active .point:nth-child(8) { transition-delay: 0.8s; }
+
+        /* --- Media Layout (Full Visibility) --- */
+        .media-container {
+            flex: 1; width: 100%; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; overflow: hidden;
+        }
+
+        .media-wrapper {
+            width: 100%; height: 85%; border-radius: 15px; overflow: hidden;
+            border: 1px solid var(--border); background: #000;
+        }
+
+        video, img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+        .media-desc { margin-top: 15px; font-size: 1rem; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; }
+
+        /* Hero Styling */
+        .hero-box { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .hero-title { font-family: 'Syncopate'; font-size: clamp(3rem, 12vw, 7.5rem); }
+        .hero-tag { letter-spacing: 12px; color: var(--accent); font-weight: 300; margin-top: 10px; }
+
+    </style>
+</head>
+<body>
+
+    <div class="timer-bar" id="bar"></div>
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="main-container">
+        
+        <!-- 1. HERO -->
+        <section class="active">
+            <div class="hero-box">
+                <h1 class="hero-title">TREC</h1>
+                <p class="hero-tag">Hospitality Media</p>
+                <p style="margin-top: 40px; opacity: 0.5; font-size: 0.8rem;">FULL DIGITAL ECOSYSTEM</p>
+            </div>
+        </section>
+
+        <!-- 2. CORE EXPERTISE -->
+        <section>
+            <div class="header"><h2>CORE EXPERTISE</h2></div>
+            <div class="grid">
+                <div class="point"><i class="fas fa-chess"></i> STRATEGIC META & CONTENT PLANNING</div>
+                <div class="point"><i class="fas fa-search"></i> SEO, WEBSITE & CONTENT MGMT</div>
+                <div class="point"><i class="fas fa-share-alt"></i> SOCIAL MEDIA & ENGAGEMENT</div>
+                <div class="point"><i class="fas fa-chart-line"></i> TREND & ALGORITHM MONITORING</div>
+                <div class="point"><i class="fas fa-link"></i> CM/PMS & OTA INTEGRATION</div>
+                <div class="point"><i class="fas fa-eye"></i> DAILY TRACKING & PERFORMANCE</div>
+                <div class="point"><i class="fas fa-rocket"></i> LONG-TERM GROWTH FOCUS</div>
+                <div class="point"><i class="fas fa-lightbulb"></i> INNOVATION IN TOURISM</div>
+            </div>
+        </section>
+
+        <!-- 3. PROVEN LEGACY -->
+        <section>
+            <div class="header"><h2>PROVEN LEGACY</h2></div>
+            <div class="grid">
+                <div class="point"><i class="fas fa-history"></i> 10+ YEARS PROVEN EXPERIENCE</div>
+                <div class="point"><i class="fas fa-users"></i> 100+ REPUTED CLIENTS SERVED</div>
+                <div class="point"><i class="fas fa-handshake"></i> STRONG LONG-TERM PARTNERSHIPS</div>
+                <div class="point"><i class="fas fa-map-marker-alt"></i> PARTNER – TOURISM DEPT, KA</div>
+                <div class="point"><i class="fab fa-google"></i> GOOGLE VIRTUAL TOUR PARTNER</div>
+            </div>
+        </section>
+
+        <!-- 4. WORKFLOW -->
+        <section>
+            <div class="header"><h2>THE WORKFLOW</h2></div>
+            <div class="grid">
+                <div class="point">1. STRATEGY BASED ON PROPERTY CONCEPT</div>
+                <div class="point">2. PROFESSIONAL SEASONAL CAPTURING</div>
+                <div class="point">3. ALGORITHM-DRIVEN CREATION</div>
+                <div class="point">4. TARGETED AUDIENCE MARKETING</div>
+                <div class="point">5. MONTHLY GROWTH REPORTING</div>
+            </div>
+        </section>
+
+        <!-- 5. DIGITAL IMPACT -->
+        <section>
+            <div class="header"><h2>DIGITAL IMPACT</h2></div>
+            <div class="grid">
+                <div class="point"><i class="fas fa-leaf"></i> FOCUS ON ORGANIC REACH</div>
+                <div class="point"><i class="fas fa-key"></i> MAXIMIZE DIRECT BOOKINGS</div>
+                <div class="point"><i class="fas fa-globe"></i> SEO-OPTIMIZED PRESENCE</div>
+                <div class="point"><i class="fas fa-mobile-alt"></i> SOCIAL MEDIA GROWTH</div>
+                <div class="point"><i class="fas fa-briefcase"></i> ALL-IN-ONE DRM SOLUTION</div>
+            </div>
+        </section>
+
+        <!-- 6. SMART GROWTH -->
+        <section>
+            <div class="header"><h2>SMART GROWTH</h2></div>
+            <div class="grid">
+                <div class="point"><i class="fas fa-database"></i> DATA-DRIVEN BUSINESS GROWTH</div>
+                <div class="point"><i class="fas fa-robot"></i> AI REPUTATION MANAGEMENT</div>
+                <div class="point"><i class="fas fa-shield-alt"></i> FULL BRAND CONTROL</div>
+                <div class="point"><i class="fas fa-award"></i> STRONG BRAND AUTHORITY</div>
+            </div>
+        </section>
+
+        <!-- 7. THE PROMISE -->
+        <section>
+            <div class="header"><h2>THE PROMISE</h2></div>
+            <div class="grid">
+                <div class="point"><i class="fas fa-bullseye"></i> CONVERSION-FOCUSED STRATEGIES</div>
+                <div class="point"><i class="fas fa-magic"></i> AUTOMATED & EFFORTLESS MARKETING</div>
+                <div class="point" style="border-color: var(--accent); background: rgba(242, 153, 74, 0.15);">
+                    <i class="fas fa-star"></i> ELEVATING HOSPITALITY STANDARDS
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. VIDEO SHOWCASE 1 -->
+        <section>
+            <div class="header"><h2>VIDEO SHOWCASE</h2></div>
+            <div class="media-container">
+                <div class="media-wrapper">
+                    <video muted playsinline loop><source src="website.mp4" type="video/mp4"></video>
+                </div>
+                <p class="media-desc">IBBANI JUNGLE RESORT</p>
+            </div>
+        </section>
+
+        <!-- 9. VIDEO SHOWCASE 2 -->
+        <section>
+            <div class="header"><h2>VIDEO SHOWCASE</h2></div>
+            <div class="media-container">
+                <div class="media-wrapper">
+                    <video muted playsinline loop><source src="linkdin.mp4" type="video/mp4"></video>
+                </div>
+                <p class="media-desc">ARTHIGAMYA SPA & RESORT</p>
+            </div>
+        </section>
+
+        <!-- 10. VIDEO SHOWCASE 3 -->
+        <section>
+            <div class="header"><h2>VIDEO SHOWCASE</h2></div>
+            <div class="media-container">
+                <div class="media-wrapper">
+                    <video muted playsinline loop><source src="youtube.mp4" type="video/mp4"></video>
+                </div>
+                <p class="media-desc">AASHRAYAM HOMESTAY</p>
+            </div>
+        </section>
+
+        <!-- 11. CASE STUDY 1 -->
+        <section>
+            <div class="header"><h2>SEO PERFORMANCE</h2></div>
+            <div class="media-container">
+                <div class="media-wrapper">
+                    <img src="1.png" alt="SEO Analysis">
+                </div>
+                <p class="media-desc">ORGANIC SEARCH TRAFFIC GROWTH</p>
+            </div>
+        </section>
+
+        <!-- 12. CASE STUDY 2 -->
+        <section>
+            <div class="header"><h2>GMB ANALYTICS</h2></div>
+            <div class="media-container">
+                <div class="media-wrapper">
+                    <img src="2.png" alt="GMB Optimization">
+                </div>
+                <p class="media-desc">GOOGLE BUSINESS DISCOVERY</p>
+            </div>
+        </section>
+
+        <!-- 13. CASE STUDY 3 -->
+        <section>
+            <div class="header"><h2>SOCIAL GROWTH</h2></div>
+            <div class="media-container">
+                <div class="media-wrapper">
+                    <img src="3.png" alt="Instagram Reach">
+                </div>
+                <p class="media-desc">INSTAGRAM REACH & ENGAGEMENT</p>
+            </div>
+        </section>
+
+        <!-- 14. CONTACT -->
+        <section>
+            <div class="header"><h2>CONTACT US</h2></div>
+            <div class="hero-box">
+                <div class="point" style="font-size: 1.8rem; padding: 40px; border-color: var(--accent);">
+                    <i class="fas fa-phone"></i> SUHAS - 9448331531
+                </div>
+                <p style="margin-top: 25px; opacity: 0.8; letter-spacing: 1px;">
+                    ‘Shrichandra’. Marathikoppa main road. Sirsi-581402
+                </p>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        let current = 0;
+        const slides = document.querySelectorAll('section');
+        const bar = document.getElementById('bar');
+        const total = slides.length;
+        const interval = 6500;
+
+        function runTimer() {
+            bar.style.transition = 'none';
+            bar.style.width = '0%';
+            setTimeout(() => {
+                bar.style.transition = `width ${interval}ms linear`;
+                bar.style.width = '100%';
+            }, 50);
+        }
+
+        function nextSlide() {
+            // Stop current video
+            const curVid = slides[current].querySelector('video');
+            if(curVid) curVid.pause();
+
+            slides[current].classList.remove('active');
+            current = (current + 1) % total;
+            slides[current].classList.add('active');
+
+            // Play next video
+            const nxtVid = slides[current].querySelector('video');
+            if(nxtVid) {
+                nxtVid.currentTime = 0;
+                nxtVid.play().catch(e => console.log("Autoplay blocked"));
+            }
+
+            runTimer();
+        }
+
+        // --- Particle System ---
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let pts = [];
+        function init() {
+            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+            pts = [];
+            for(let i=0; i<45; i++) pts.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height, v:Math.random()*0.4+0.1});
+        }
+        function draw() {
+            ctx.clearRect(0,0,canvas.width, canvas.height);
+            ctx.fillStyle = "rgba(255,255,255,0.15)";
+            pts.forEach(p => {
+                p.y -= p.v; if(p.y < 0) p.y = canvas.height;
+                ctx.beginPath(); ctx.arc(p.x, p.y, 1.2, 0, Math.PI*2); ctx.fill();
+            });
+            requestAnimationFrame(draw);
+        }
+
+        window.onresize = init;
+        init(); draw();
+        runTimer();
+        setInterval(nextSlide, interval);
+    </script>
+</body>
+</html>
